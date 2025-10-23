@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>My Books</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f7fa;
+            text-align: center;
+            margin: 0;
+            padding: 0;
+        }
+        header {
+            background-color: #4a90e2;
+            color: white;
+            padding: 20px;
+            font-size: 28px;
+            font-weight: bold;
+        }
+        nav {
+            background-color: #ffffff;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            padding: 10px 0;
+        }
+        nav a {
+            text-decoration: none;
+            color: #4a90e2;
+            font-weight: bold;
+            margin: 0 20px;
+            font-size: 18px;
+        }
+        nav a:hover {
+            color: #d43f3a;
+        }
+        .content {
+            padding: 30px;
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: justify;
+            line-height: 1.8;
+        }
+        img {
+            width: 60%;
+            margin-top: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>📘 Welcome to My Books</header>
+
+    <nav>
+        <a th:href="@{/home}">🏠 Home</a>
+        <a th:href="@{/available_books}">📚 Available Books</a>
+        <a th:href="@{/my_books}">❤️ My Books</a>
+        <a th:href="@{/book_register}">➕ Register New Book</a>
+    </nav>
+
+    <div class="content">
+        <p>
+            Welcome to the My Books Management System — your personal library assistant! 
+            This platform allows you to organize and track your collection effortlessly. 
+            You can register new books, explore available ones, and manage your personal favorites in one place. 
+            The system ensures easy navigation and smooth book transfers between collections. 
+            Enjoy a user-friendly interface designed for book lovers and avid readers. 
+            Manage your books efficiently without any technical hassle. 
+            Whether you’re a student, a teacher, or a passionate reader, 
+            this application keeps your library sorted and up to date. 
+            Add, view, and delete books seamlessly using the intuitive options above. 
+            Start exploring and build your perfect virtual bookshelf today!
+        </p>
+
+        <img th:src="@{/images/bookstore.jpg}" alt="Bookshelf Image">
+    </div>
+
+</body>
+</html>

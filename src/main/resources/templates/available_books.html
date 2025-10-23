@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Available Books</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <style>
+        body { 
+            font-family: Arial, sans-serif; 
+            background-color: #f4f6f8; 
+            padding: 30px; 
+        }
+        h2 { 
+            text-align: center; 
+            color: #000; 
+        }
+        table { 
+            width: 80%; 
+            margin: 20px auto; 
+            border-collapse: collapse; 
+            color: #000; 
+        }
+        table, th, td { 
+            border: 1px solid #000; 
+        }
+        th, td { 
+            padding: 10px; 
+            text-align: center; 
+        }
+        th { 
+            background-color: #000; 
+            color: #fff; 
+        }
+        .delete-btn { 
+            background-color: #d9534f; 
+            color: #fff; 
+            padding: 5px 10px; 
+            margin: 2px; 
+            border: none; 
+            border-radius: 5px; 
+            cursor: pointer; 
+            font-weight: bold; 
+            text-decoration: none; 
+        }
+        .delete-btn:hover { 
+            background-color: #c9302c; 
+        }
+        .add-btn { 
+            background-color: #5cb85c; 
+            color: #fff; 
+            padding: 5px 10px; 
+            margin: 2px; 
+            border: none; 
+            border-radius: 5px; 
+            cursor: pointer; 
+            font-weight: bold; 
+            text-decoration: none; 
+        }
+        .add-btn:hover { 
+            background-color: #449d44; 
+        }
+        .add-book-btn { 
+            display: block; 
+            width: 200px; 
+            margin: 20px auto; 
+            text-align: center; 
+            padding: 10px; 
+            background-color: #5bc0de; 
+            color: #fff; 
+            text-decoration: none; 
+            border-radius: 8px; 
+            font-weight: bold; 
+        }
+        .add-book-btn:hover { 
+            background-color: #31b0d5; 
+        }
+    </style>
+</head>
+<body>
+
+<h2>📚 Available Books</h2>
+
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Book Name</th>
+            <th>Author</th>
+            <th>Price (₹)</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr th:each="book : ${books}">
+            <td th:text="${book.id}"></td>
+            <td th:text="${book.name}"></td>
+            <td th:text="${book.author}"></td>
+            <td th:text="${book.price}"></td>
+            <td>
+                <a th:href="@{/addToMyBooks/{id}(id=${book.id})}" class="add-btn">➕ Add to My Books</a>
+                <a th:href="@{/deleteBook/{id}(id=${book.id})}" class="delete-btn">🗑️ Delete</a>
+            </td>
+        </tr>
+    </tbody>
+</table>
+
+<a th:href="@{/book_register}" class="add-book-btn">➕ Register New Book</a>
+
+</body>
+</html>

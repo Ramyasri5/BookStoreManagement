@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>My Books</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f4f4f4; padding: 30px; }
+        h2 { text-align: center; color: #000; }
+        table { width: 80%; margin: 20px auto; border-collapse: collapse; color: #000; }
+        table, th, td { border: 1px solid #000; }
+        th, td { padding: 10px; text-align: center; }
+        th { background-color: #000; color: #fff; }
+        .delete-btn { background-color: #d9534f; color: #fff; padding: 5px 10px; text-decoration: none; border-radius: 5px; font-weight: bold; }
+        .delete-btn:hover { background-color: #c9302c; }
+        .action-btn { display: inline-block; padding: 10px 20px; margin: 20px 10px; background-color: #000; color: #fff; text-decoration: none; border-radius: 8px; font-weight: bold; }
+        .action-btn:hover { background-color: #333; }
+    </style>
+</head>
+<body>
+
+<h2>❤️ My Book Collection</h2>
+
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Book Name</th>
+            <th>Author</th>
+            <th>Price (₹)</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr th:each="book : ${myBooks}">
+            <td th:text="${book.id}"></td>
+            <td th:text="${book.name}"></td>
+            <td th:text="${book.author}"></td>
+            <td th:text="${book.price}"></td>
+            <td>
+                <a th:href="@{/deleteMyBook/{id}(id=${book.id})}" class="delete-btn">🗑️ Delete</a>
+            </td>
+        </tr>
+    </tbody>
+</table>
+
+<div style="text-align:center;">
+    <a th:href="@{/home}" class="action-btn">🏠 Home</a>
+    <a th:href="@{/available_books}" class="action-btn">⬅ Back to Available Books</a>
+</div>
+
+</body>
+</html>
